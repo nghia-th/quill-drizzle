@@ -1,0 +1,11 @@
+{"title":"Who painted the sky?","bpm":108,"key":2,"mel":[76,79,84,null,83,79,76,null,77,81,84,81,79,null,76,null,74,77,81,null,79,77,74,null,76,74,72,76,72,null,null,null],
+"cues":[["painted",0.2,"sweep"],["drops",0.3,"rain"],["hiding",0.4,"twinkle"],["bend",1.4,"sweep"],["colors",0.3,"scale"],["look",0.2,"twinkle"]],
+"lines":[
+{"id":"painted","who":"mochi","dur":2.6,"text":"Fern! Who painted the sky?"},
+{"id":"nobody","who":"fern","dur":2.6,"text":"Nobody! It's a rainbow."},
+{"id":"how","who":"mochi","dur":2.2,"text":"How did it get there?"},
+{"id":"drops","who":"drizzle","dur":2.6,"text":"With my raindrops!"},
+{"id":"hiding","who":"fern","dur":4.2,"text":"Sunlight looks white. But colors are hiding inside!"},
+{"id":"bend","who":"drizzle","dur":5.0,"text":"A raindrop bends the light, and bounces it back in colors!"},
+{"id":"colors","who":"mochi","dur":4.6,"text":"Red, orange, yellow, green, blue, violet!"},
+{"id":"look","who":"fern","dur":4.8,"text":"When there's sun and rain, put the sun behind you, and look!"}]}

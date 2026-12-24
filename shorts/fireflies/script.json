@@ -1,0 +1,12 @@
+{"title":"Did the stars fall down?","bpm":84,"key":-3,"mel":[72,null,76,null,79,null,76,null,74,null,77,null,81,null,null,null,79,null,76,null,72,null,74,null,71,null,74,null,72,null,null,null],
+"cues":[["stars",0.2,"twinkle"],["hi",0.0,"sweep"],["glow",1.0,"twinkle"],["here",0.5,"blink"],["back",0.2,"blink"],["gentle",0.4,"twinkle"]],
+"lines":[
+{"id":"stars","who":"tango","dur":2.8,"text":"Look, Olive! Did the stars fall down?"},
+{"id":"closer","who":"olive","dur":2.4,"text":"Look closer, Tango."},
+{"id":"hi","who":"blink","dur":2.6,"text":"Hello! I'm a firefly!"},
+{"id":"hot","who":"tango","dur":2.4,"text":"Is your light hot?"},
+{"id":"cool","who":"blink","dur":2.8,"text":"Nope! It hardly gets warm at all."},
+{"id":"glow","who":"olive","dur":4.4,"text":"Special stuff in a firefly's tummy mixes with air, and glows!"},
+{"id":"here","who":"blink","dur":3.6,"text":"I blink to say, here I am!"},
+{"id":"back","who":"tango","dur":2.8,"text":"Look! Somebody blinked back!"},
+{"id":"gentle","who":"olive","dur":4.6,"text":"If you see one, watch gently, and let it fly."}]}

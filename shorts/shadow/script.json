@@ -1,0 +1,12 @@
+{"title":"Who is that giant?","bpm":96,"key":5,"mel":[67,null,71,72,null,71,67,null,69,null,72,74,null,72,69,null,76,null,74,72,null,71,72,null,74,71,67,69,72,null,null,null],
+"cues":[["giant",0.1,"low"],["me",0.0,"sweep"],["block",0.8,"twinkle"],["word",0.6,"scale"],["big",0.2,"grow"],["small",0.2,"shrink"],["you",0.2,"twinkle"]],
+"lines":[
+{"id":"giant","who":"bo","dur":3.0,"text":"Oh my! Who is that giant?"},
+{"id":"ears","who":"suki","dur":2.4,"text":"It has long, long ears!"},
+{"id":"me","who":"pip","dur":2.6,"text":"It's only me!"},
+{"id":"how","who":"bo","dur":2.6,"text":"But how did you get so big?"},
+{"id":"block","who":"suki","dur":4.4,"text":"Light can't shine through Pip. So Pip makes a dark shape."},
+{"id":"word","who":"pip","dur":3.2,"text":"That's called a shadow.","cap":"That's called a"},
+{"id":"big","who":"pip","dur":3.2,"text":"Close to the light, my shadow is big!"},
+{"id":"small","who":"pip","dur":3.4,"text":"Far from the light, my shadow is small!"},
+{"id":"you","who":"bo","dur":3.8,"text":"What shadow can you make?"}]}
