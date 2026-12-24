@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:F;src:url(fredoka.woff2);font-weight:600}
+body{margin:0;background:#bfe6e2}svg{display:block;width:1080px;height:1920px}
+text{font-family:F;font-weight:600;text-anchor:middle}</style>
+<svg id="s" viewBox="0 0 1080 1920"></svg><script>
+let L=[],T=0;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,p)=>a+(b-a)*p;
+const PL="#6b4660",PD="#573650",CR="#fdebd0",NV="#1f2440",PK="#f4a493",YE="#f2b233";
+function setup(lines){let s=0;L=lines.map(l=>{const o={...l,s,e:s+l.dur};s+=l.dur;return o});T=s;return T}
+const at=id=>L.find(l=>l.id==id);
+const prog=(id,t,d)=>{const l=at(id);return ease((t-l.s)/(d||l.dur))};
+function eyes(x,y,g,r,t,off){const b=((t+off)%3.7)<.13?.1:1;
+ return [-g,g].map(d=>`<g transform="translate(${x+d} ${y}) scale(1 ${b})"><ellipse rx="${r}" ry="${r*1.2}" fill="${NV}"/><circle cx="${r*.3}" cy="${-r*.4}" r="${r*.34}" fill="#fff"/></g>`).join("")}
+function mouth(x,y,w,talk,t){const o=talk?.35+.65*Math.abs(Math.sin(t*11)*Math.cos(t*4.3)):.25;
+ return `<path d="M${x-w} ${y} Q${x} ${y+w*.3} ${x+w} ${y} Q${x} ${y+w*(.6+2*o)} ${x-w} ${y}Z" fill="#a8323a"/>`}
+function quill(x,y,k,t,talk,o){ // origin at the feet
+ const bob=Math.sin(t*2.4)*4-(talk?Math.abs(Math.sin(t*7))*8:0),hop=o.hop||0;let sp="";const n=17;
+ for(let i=0;i<n;i++){const a=(-200+i*(250/(n-1))-32)*Math.PI/180,w=.13,c=[-45,-215],R=228+Math.sin(t*2+i)*3,r=165;
+  sp+=`<path d="M${c[0]+r*Math.cos(a-w*1.5)} ${c[1]+r*Math.sin(a-w*1.5)}L${c[0]+R*Math.cos(a)} ${c[1]+R*Math.sin(a)}L${c[0]+r*Math.cos(a+w*1.5)} ${c[1]+r*Math.sin(a+w*1.5)}Z" fill="${PL}" stroke="${PL}" stroke-width="14" stroke-linejoin="round"/>`}
+ const arm=(sx,a)=>`<g transform="translate(${sx} -150) rotate(${a})"><rect x="-19" y="-8" width="38" height="92" rx="19" fill="${PL}"/><circle cy="92" r="27" fill="${CR}"/></g>`;
+ return `<ellipse cx="${x}" cy="${y+4}" rx="${190*k*(1-hop/400)}" ry="${22*k}" fill="#1d5a4c" opacity=".3"/>
+ <g transform="translate(${x} ${y-hop}) scale(${k*(o.flip?-1:1)} ${k})"><ellipse cx="-38" cy="-6" rx="42" ry="20" fill="#d9583b"/><ellipse cx="62" cy="-6" rx="42" ry="20" fill="#d9583b"/>
+ <g transform="translate(0 ${bob})">${sp}<circle cx="-45" cy="-215" r="180" fill="${PL}"/><circle cx="-62" cy="-205" r="140" fill="${PD}" opacity=".35"/>
+ <ellipse cx="20" cy="-95" rx="104" ry="92" fill="${CR}"/>
+ <circle cx="-62" cy="-352" r="34" fill="${PL}"/><circle cx="-62" cy="-350" r="19" fill="${PK}"/><circle cx="106" cy="-352" r="34" fill="${PL}"/><circle cx="106" cy="-350" r="19" fill="${PK}"/>
+ <ellipse cx="22" cy="-255" rx="140" ry="122" fill="${CR}"/>
+ <ellipse cx="-62" cy="-222" rx="27" ry="18" fill="${PK}" opacity=".75"/><ellipse cx="112" cy="-222" rx="27" ry="18" fill="${PK}" opacity=".75"/>
+ ${eyes(28,-272,50,19,t,0)}<ellipse cx="30" cy="-238" rx="19" ry="14" fill="${NV}"/>${mouth(30,-207,24,talk,t)}
+ <rect x="-72" y="-158" width="190" height="34" rx="17" fill="${YE}"/><rect x="-66" y="-146" width="38" height="86" rx="12" fill="#dc9a22"/>
+ ${arm(-76,(o.la??25)+Math.sin(t*2.4)*3)}${arm(112,(o.ra??-25)-Math.sin(t*2.4)*3)}</g></g>`}
+function driz(x,y,k,t,talk,op=1){y+=Math.sin(t*1.7)*14;const w=1+(talk?Math.sin(t*9)*.025:0);
+ return `<g opacity="${op}" transform="translate(${x} ${y}) scale(${k*w} ${k/w})"><g fill="#d5e6ee" transform="translate(0 12)"><circle cx="-88" cy="22" r="62"/><circle cx="88" cy="24" r="60"/><rect x="-100" y="10" width="200" height="74" rx="37"/></g>
+ <path d="M8 -92 Q12 -150 48 -140 Q66 -122 42 -116" fill="none" stroke="#fffdf6" stroke-width="20" stroke-linecap="round"/><g fill="#fffdf6"><circle cx="-88" cy="20" r="62"/><circle cx="88" cy="22" r="60"/><circle cx="-34" cy="-34" r="72"/><circle cx="44" cy="-30" r="66"/><rect x="-100" y="0" width="200" height="82" rx="41"/></g>
+ <ellipse cx="-66" cy="30" rx="20" ry="13" fill="${PK}" opacity=".75"/><ellipse cx="66" cy="30" rx="20" ry="13" fill="${PK}" opacity=".75"/>${eyes(0,4,38,14,t,1.4)}${mouth(0,30,17,talk,t)}</g>`}
+function puddle(x,y,s,t){if(s<.02)return"";let r="";for(let i=0;i<2;i++){const p=(t*.45+i*.5)%1;r+=`<ellipse rx="${230*p}" ry="${52*p}" fill="none" stroke="#fff" stroke-width="5" opacity="${.55*(1-p)}"/>`}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="300" ry="74" fill="#3f8fb5"/><ellipse cy="-7" rx="288" ry="65" fill="#6cc0de"/><ellipse cx="-110" cy="-28" rx="78" ry="13" fill="#d3f1f8" opacity=".85"/>${r}</g>`}
+function caption(l,t){const words=l.text.split(" "),rows=[""];for(const w of words){if((rows.at(-1)+" "+w).length>19&&rows.at(-1))rows.push(w);else rows[rows.length-1]=(rows.at(-1)+" "+w).trim()}
+ const p=ease((t-l.s)/.25),h=96,y=330-(rows.length-1)*h/2,c=l.who=="quill"?PD:"#1f5f86";
+ return `<g opacity="${p}" transform="translate(540 ${y+14*(1-p)})">${rows.map((r,i)=>`<text y="${i*h}" font-size="86" fill="${c}" stroke="#fffdf6" stroke-width="20" stroke-linejoin="round" paint-order="stroke">${r}</text>`).join("")}</g>`}
+function draw(t){
+ const l=L.find(l=>t<l.e)||L.at(-1),id=l.id,talk=w=>l.who==w&&t<l.e-.35&&t>l.s+.05;
+ const before=id=="before",i=L.indexOf(l),after=k=>i>=L.findIndex(q=>q.id==k);
+ const sun=ease((t-at("shrink").s)/1.2),up=prog("cloud",t,1.2)*(1-prog("try",t,1));
+ const PX=690,PY=1400;let size=0;
+ if(before)size=ease((t-l.s)/.4)*.98;else if(id=="drink")size=1-ease((t-l.s)/.3);
+ else if(after("chalk"))size=ease((t-at("chalk").s)/.6)*mix(1,.42,prog("shrink",t))*mix(1,.55,prog("rise",t))*mix(1,.0,prog("word",t));
+ if(id=="try")size=ease((t-l.s)/.8)*.95;
+ let o=`<defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#a9dcdc"/><stop offset="1" stop-color="#f6efcd"/></linearGradient><radialGradient id="g"><stop stop-color="#fff3b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#k)"/>`;
+ // sun
+ const sy=mix(760,640,sun);o+=`<g transform="translate(150 ${sy})"><circle r="${mix(150,330,sun)}" fill="url(#g)"/><g transform="rotate(${t*9})">${[...Array(12)].map((_,i)=>`<rect x="-9" y="${-mix(112,136,sun)}" width="18" height="40" rx="9" fill="#f7c64b" transform="rotate(${i*30})"/>`).join("")}</g><circle r="84" fill="#f9d25f"/>${sun>.5?eyes(0,-6,26,8,t,2)+mouth(0,16,14,false,t):""}</g>`;
+ const cam=up*230;o+=`<g transform="translate(0 ${cam})">`;
+ o+=`<path d="M0 1190 Q280 1040 620 1160 T1080 1110 V2400 H0Z" fill="#8cc9ae"/><path d="M0 1270 Q520 1130 1080 1270 V2400 H0Z" fill="#46937c"/><path d="M0 1690 Q540 1610 1080 1700 V2400 H0Z" fill="#3a8069"/>`;
+ [[90,1560],[330,1610],[960,1580],[820,1650],[170,1780],[620,1790],[930,1800]].forEach(([x,y],i)=>{const a=Math.sin(t*1.5+i)*5;o+=i%2?`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4" y="-44" width="8" height="46" fill="#2c6a55"/>${[0,72,144,216,288].map(r=>`<circle cy="-14" r="13" fill="#fff2dc" transform="translate(0 -52) rotate(${r})"/>`).join("")}<circle cy="-52" r="10" fill="${YE}"/></g>`:`<path transform="translate(${x} ${y}) rotate(${a})" d="M-22 0 L-28 -36 L-8 -6 L0 -50 L8 -6 L28 -36 L22 0Z" fill="#5fb193"/>`});
+ // damp patch, puddle, chalk outline
+ o+=`<ellipse cx="${PX}" cy="${PY}" rx="296" ry="70" fill="#35776190"/>`+puddle(PX,PY,size,t);
+ if(after("chalk")&&id!="try"){const c=cl((t-at("chalk").s-1)/2.4),per=1350;o+=`<ellipse cx="${PX}" cy="${PY}" rx="328" ry="92" fill="none" stroke="#fff8e6" stroke-width="13" stroke-linecap="round" stroke-dasharray="${per*c} ${per*2}" transform="rotate(180 ${PX} ${PY})" opacity="${c>0?.95:0}"/>`;
+  if(id=="chalk"&&c>0&&c<1){const a=Math.PI+c*2*Math.PI;o+=`<rect x="${PX+328*Math.cos(a)-11}" y="${PY+92*Math.sin(a)-58}" width="22" height="60" rx="9" fill="#ffb9a8" transform="rotate(20 ${PX+328*Math.cos(a)} ${PY+92*Math.sin(a)})"/>`}}
+ // question marks over the dry spot
+ if(id=="gone"||id=="drink")[-120,0,120].forEach((d,i)=>{const p=ease((t-l.s-.35-i*.15)/.3);o+=`<text x="${PX+d}" y="${PY-70-Math.sin(t*3+i)*14}" font-size="${120*p}" fill="#fff8e6" stroke="${PD}" stroke-width="12" paint-order="stroke">?</text>`});
+ const hop=before?Math.abs(Math.sin((t-l.s)*5.2))*95:id=="likeme"?Math.abs(Math.sin((t-l.s)*6))*50:0;
+ const pose={gone:[60,-125],before:[125,-125],drink:[25,-115],chalk:[25,-75],shrink:[25,-80],cloud:[25,-150],likeme:[130,-130],try:[25,-85]}[id]||[25,-25];
+ if(before){o+=quill(PX,PY+10,.95,t,talk("quill"),{la:pose[0],ra:pose[1],hop});
+  for(let i=0;i<14;i++){const p=((t-l.s)*1.66+.02)%1,a=Math.PI*(1.08+.84*i/13);o+=`<circle cx="${PX+Math.cos(a)*(120+230*p)}" cy="${PY+Math.sin(a)*330*p*(1.25-p)*2.2+140*p*p}" r="${15*(1-p*.6)}" fill="#8fd3ea" opacity="${1-p*p}"/>`}}
+ else o+=quill(300,1530,1.0,t,talk("quill"),{la:pose[0],ra:pose[1],hop});
+ o+="</g>";
+ // water bits rising (shown as bubbles so children can see the idea)
+ const rs=at("rise").s,re=at("cloud").e;if(t>rs&&t<re+.3){for(let i=0;i<46;i++){const b=rs+i*.27,p=(t-b)/4.2;if(p<0||p>1||b>at("cloud").s+1)continue;const r1=(((i*0.618)%1)-.5),x=mix(PX+r1*330,760+r1*190,p)+Math.sin(t*2+i)*16,y=mix(PY+cam,800,p);o+=`<g opacity="${Math.min(1,p*6,(1-p)*5)}"><circle cx="${x}" cy="${y}" r="${13+i%3*4}" fill="#8fd3ea" stroke="#fff" stroke-width="5"/><circle cx="${x-4}" cy="${y-5}" r="4" fill="#fff"/></g>`}}
+ // new clouds forming
+ if(after("cloud")){const p=prog("cloud",t,2.6),f=id=="try"?1-prog("try",t,.8):1;[[395,850,.62],[985,1010,.5]].forEach(([x,y,k],i)=>o+=`<g opacity="${p*f*.95}" transform="translate(${x+Math.sin(t+i)*10} ${y}) scale(${k*p})" fill="#fffdf6"><circle cx="-88" cy="20" r="62"/><circle cx="88" cy="22" r="60"/><circle cx="-34" cy="-34" r="72"/><circle cx="44" cy="-30" r="66"/><rect x="-100" y="0" width="200" height="82" rx="41"/></g>`)}
+ const dk=id=="likeme"?mix(1.25,1.6,ease((t-l.s)/.3)):after("likeme")?mix(1.6,1.25,prog("try",t,.5)):1.25;
+ o+=driz(760,800,dk,t,talk("drizzle"));
+ if(id=="word"){const word="evaporation",p0=(t-l.s-.5);o+=`<g>`;[...word].forEach((c,i)=>{const p=ease((p0-i*.09)/.3);o+=`<text x="${118+i*84.5}" y="${1120-60*p+Math.sin(t*3+i*.6)*9}" font-size="138" opacity="${p}" fill="#2f86b0" stroke="#fffdf6" stroke-width="24" stroke-linejoin="round" paint-order="stroke">${c}</text>`});o+="</g>"}
+ o+=id=="word"?caption({...l,text:"That's called"},t):caption(l,t);
+ document.getElementById("s").innerHTML=o}
+</script>

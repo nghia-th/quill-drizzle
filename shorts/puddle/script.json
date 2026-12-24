@@ -1,0 +1,13 @@
+[
+ {"id":"gone","who":"quill","dur":3.2,"text":"Drizzle! My puddle is gone!"},
+ {"id":"before","who":"quill","dur":3.6,"text":"This morning, it was big and splashy."},
+ {"id":"drink","who":"quill","dur":2.6,"text":"Did you drink it?"},
+ {"id":"notme","who":"drizzle","dur":2.2,"text":"Not me!"},
+ {"id":"chalk","who":"quill","dur":4.2,"text":"Let's draw around a new puddle, and watch."},
+ {"id":"shrink","who":"quill","dur":5.4,"text":"The sun warms it. It gets smaller, and smaller!"},
+ {"id":"rise","who":"drizzle","dur":5.2,"text":"Tiny bits of water float up. Too tiny to see!"},
+ {"id":"word","who":"drizzle","dur":3.8,"text":"That's called evaporation."},
+ {"id":"cloud","who":"quill","dur":4.6,"text":"And way up high, they can make a cloud!"},
+ {"id":"likeme","who":"drizzle","dur":2.4,"text":"Like me!"},
+ {"id":"try","who":"quill","dur":4.6,"text":"Can you find a puddle to watch?"}
+]
